@@ -15,12 +15,14 @@ jobs:
 
       - name: Create kind cluster
         uses: helm/kind-action@v1.14.0
+        with:
+          cluster_name: cloud-lab
 
       - name: Build Docker image
         run: docker build -t cloud-demo:lab13 .
 
       - name: Load image into kind
-        run: kind load docker-image cloud-demo:lab13
+        run: kind load docker-image cloud-demo:lab13 --name cloud-lab
 
       - name: Apply Kubernetes manifests
         run: kubectl apply -f k8s/
