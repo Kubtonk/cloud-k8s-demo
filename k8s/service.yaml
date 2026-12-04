@@ -7,6 +7,6 @@ spec:
   selector:
     app: cloud-demo
   ports:
-- name: http
+    - name: http
       port: 80
       targetPort: 8000

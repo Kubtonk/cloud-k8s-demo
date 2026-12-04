@@ -13,11 +13,11 @@ spec:
         app: cloud-demo
     spec:
       containers:
-- name: web
+        - name: web
           image: cloud-demo:lab13
           imagePullPolicy: IfNotPresent
           ports:
-- containerPort: 8000
+            - containerPort: 8000
           readinessProbe:
             httpGet:
               path: /health
